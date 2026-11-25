@@ -61,8 +61,8 @@ Want a ready-made list? **[greek-stations.json](stations/greek-stations.json)** 
 - **FM (18):** ΕΡΤ Πρώτο, Δεύτερο, Τρίτο, Kosmos, ΕΡΑ Σπορ, ΣΚΑΪ, Αθήνα 9.84, Παραπολιτικά, Sfera, Pepper, Ρυθμός, Kiss 92.9, Love Radio, Best, Rock FM, Rebel, Imagine 89.7 and Metropolis 95.5 (Θεσσαλονίκη)
 
 **To add them:**
-1. [Download the file](https://github.com/IliasSysiouras/BetterRadio/raw/main/stations/greek-stations.json). If it opens as text, press <kbd>Ctrl</kbd>+<kbd>S</kbd> to save it.
-2. In BetterRadio, open **Settings (⚙) → Stations backup → Import…** and pick the file.
+1. **[⬇ Download greek-stations.zip](https://github.com/IliasSysiouras/BetterRadio/raw/main/stations/greek-stations.zip)**, then right-click it and choose **Extract All…**.
+2. In BetterRadio, open **Settings (⚙) → Stations backup → Import…** and pick `greek-stations.json`.
 
 Stations you already have are skipped. Stream addresses change from time to time; if one stops working, edit it or remove it.
 
