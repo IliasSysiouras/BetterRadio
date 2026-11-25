@@ -53,6 +53,19 @@ Now-playing info · song history · tray & notifications · tiny per-user instal
 **Requirements:** Windows with .NET Framework 4.x and Windows Media Player.
 On Windows **N** / **KN** editions, install the *Media Feature Pack* first, since playback uses the WMP engine.
 
+## Station pack: Greek radio 🇬🇷
+
+Want a ready-made list? **[greek-stations.json](stations/greek-stations.json)** has 45 Greek stations, all tested November 2026:
+
+- **Online-only (27):** Athens Party, Velvet FM, Akous Deluxe, Akous 80s, Vanilla Radio (Main, Smooth, Deep, Fresh), Psyndora Chillout and Psytrance, OFF Radio, Mondo Bongo, movement.radio, Geko, 7000FM, Trance Athena, Sky Radio, Rare Net Radio, Must Cafe, Bar Legend, Blues Radio, Metalradio.gr, Dreamer Radio, Pueblo Vista, ΕΡΤ Web Jazz, ΕΡΤ Vintage Radio, Radio Art Chillout
+- **FM (18):** ΕΡΤ Πρώτο, Δεύτερο, Τρίτο, Kosmos, ΕΡΑ Σπορ, ΣΚΑΪ, Αθήνα 9.84, Παραπολιτικά, Sfera, Pepper, Ρυθμός, Kiss 92.9, Love Radio, Best, Rock FM, Rebel, Imagine 89.7 and Metropolis 95.5 (Θεσσαλονίκη)
+
+**To add them:**
+1. [Download the file](https://github.com/IliasSysiouras/BetterRadio/raw/main/stations/greek-stations.json). If it opens as text, press <kbd>Ctrl</kbd>+<kbd>S</kbd> to save it.
+2. In BetterRadio, open **Settings (⚙) → Stations backup → Import…** and pick the file.
+
+Stations you already have are skipped. Stream addresses change from time to time; if one stops working, edit it or remove it.
+
 ## Keyboard shortcuts
 
 | Key | Action |

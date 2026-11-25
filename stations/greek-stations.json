@@ -1,0 +1,272 @@
+[
+ {
+  "name": "Athens Party",
+  "url": "https://link.onestreaming.com/athensparty",
+  "color": "#38bdf8",
+  "fav": false
+ },
+ {
+  "name": "Velvet FM",
+  "url": "https://link.onestreaming.com/velvetfm",
+  "color": "#4ade80",
+  "fav": false
+ },
+ {
+  "name": "Akous Deluxe",
+  "url": "https://link.onestreaming.com/akousdeluxe",
+  "color": "#f87171",
+  "fav": false
+ },
+ {
+  "name": "Akous 80s",
+  "url": "https://link.onestreaming.com/akous80s",
+  "color": "#facc15",
+  "fav": false
+ },
+ {
+  "name": "Vanilla Radio",
+  "url": "https://stream.vanillaradio.com:8012/stream",
+  "color": "#a78bfa",
+  "fav": false
+ },
+ {
+  "name": "Vanilla Radio Smooth Flavors",
+  "url": "https://smooth.vanillaradio.com:8032/live",
+  "color": "#fb923c",
+  "fav": false
+ },
+ {
+  "name": "Vanilla Radio Deep Flavors",
+  "url": "https://stream.vanillaradio.com:8003/live",
+  "color": "#2dd4bf",
+  "fav": false
+ },
+ {
+  "name": "Vanilla Radio Fresh Flavors",
+  "url": "https://fresh.vanillaradio.com:8028/live",
+  "color": "#f472b6",
+  "fav": false
+ },
+ {
+  "name": "Psyndora Chillout",
+  "url": "https://cast.magicstreams.gr/sc/psychill/stream",
+  "color": "#38bdf8",
+  "fav": false
+ },
+ {
+  "name": "Psyndora Psytrance",
+  "url": "https://cast.magicstreams.gr/sc/psyndora/stream",
+  "color": "#4ade80",
+  "fav": false
+ },
+ {
+  "name": "OFF Radio",
+  "url": "https://s7.yesstreaming.net/stream/8000",
+  "color": "#f87171",
+  "fav": false
+ },
+ {
+  "name": "Mondo Bongo Radio",
+  "url": "https://cast.mndbng.com/listen/mondobongo/radio.mp3",
+  "color": "#facc15",
+  "fav": false
+ },
+ {
+  "name": "movement.radio",
+  "url": "https://movementathens.out.airtime.pro/movementathens_a",
+  "color": "#a78bfa",
+  "fav": false
+ },
+ {
+  "name": "Geko (electronic)",
+  "url": "https://mcr2.streams.gr:10088/stream",
+  "color": "#fb923c",
+  "fav": false
+ },
+ {
+  "name": "7000FM (techno)",
+  "url": "https://stream.7000fm.gr/radio/8000/radio.mp3",
+  "color": "#2dd4bf",
+  "fav": false
+ },
+ {
+  "name": "Trance Athena Radio",
+  "url": "https://cast.streams.ovh:8008/stream",
+  "color": "#f472b6",
+  "fav": false
+ },
+ {
+  "name": "Sky Radio (eurodance)",
+  "url": "https://media.skyradio.gr:9920/stream",
+  "color": "#38bdf8",
+  "fav": false
+ },
+ {
+  "name": "Rare Net Radio",
+  "url": "https://premium.streams.gr:2200/sc/rareradio/stream",
+  "color": "#4ade80",
+  "fav": false
+ },
+ {
+  "name": "Must Cafe",
+  "url": "https://stream.radiomustathens.com/must-cafe",
+  "color": "#f87171",
+  "fav": false
+ },
+ {
+  "name": "Bar Legend Radio",
+  "url": "https://solid24.streamupsolutions.com/proxy/nilxzqeg?mp=/stream",
+  "color": "#facc15",
+  "fav": false
+ },
+ {
+  "name": "Blues Radio",
+  "url": "https://i4.streams.ovh/sc/bluesrad/stream",
+  "color": "#a78bfa",
+  "fav": false
+ },
+ {
+  "name": "Metalradio.gr",
+  "url": "https://cast2.asurahosting.com/proxy/devoqtec/stream",
+  "color": "#fb923c",
+  "fav": false
+ },
+ {
+  "name": "Dreamer Radio",
+  "url": "https://cast1.asurahosting.com/proxy/ermis/stream",
+  "color": "#2dd4bf",
+  "fav": false
+ },
+ {
+  "name": "Pueblo Vista (chillhop)",
+  "url": "https://pueblovista.net/listen/pueblo_vista_fm/standard.mp3",
+  "color": "#f472b6",
+  "fav": false
+ },
+ {
+  "name": "ΕΡΤ Web Jazz",
+  "url": "https://radiostreaming.ert.gr/ert-webjazz",
+  "color": "#38bdf8",
+  "fav": false
+ },
+ {
+  "name": "ΕΡΤ Vintage Radio",
+  "url": "https://radiostreaming.ert.gr/vintage-radio",
+  "color": "#4ade80",
+  "fav": false
+ },
+ {
+  "name": "Radio Art - Chillout",
+  "url": "https://air.radioart.com/fChillout.mp3",
+  "color": "#f87171",
+  "fav": false
+ },
+ {
+  "name": "ΕΡΤ Πρώτο Πρόγραμμα",
+  "url": "https://radiostreaming.ert.gr/ert-proto",
+  "color": "#facc15",
+  "fav": false
+ },
+ {
+  "name": "ΕΡΤ Δεύτερο Πρόγραμμα",
+  "url": "https://radiostreaming.ert.gr/ert-deftero",
+  "color": "#a78bfa",
+  "fav": false
+ },
+ {
+  "name": "ΕΡΤ Τρίτο Πρόγραμμα",
+  "url": "https://radiostreaming.ert.gr/ert-trito",
+  "color": "#fb923c",
+  "fav": false
+ },
+ {
+  "name": "ΕΡΤ Kosmos",
+  "url": "https://radiostreaming.ert.gr/ert-kosmos",
+  "color": "#2dd4bf",
+  "fav": false
+ },
+ {
+  "name": "ΕΡΑ Σπορ",
+  "url": "https://radiostreaming.ert.gr/ert-erasport",
+  "color": "#f472b6",
+  "fav": false
+ },
+ {
+  "name": "ΣΚΑΪ 100.3",
+  "url": "https://skai.live24.gr/skai1003",
+  "color": "#38bdf8",
+  "fav": false
+ },
+ {
+  "name": "Αθήνα 9.84",
+  "url": "https://athina984.live24.gr/athina984",
+  "color": "#4ade80",
+  "fav": false
+ },
+ {
+  "name": "Παραπολιτικά 90.1",
+  "url": "https://netradio.live24.gr/athinaradio",
+  "color": "#f87171",
+  "fav": false
+ },
+ {
+  "name": "Sfera 102.2",
+  "url": "https://sfera.live24.gr/sfera4132",
+  "color": "#facc15",
+  "fav": false
+ },
+ {
+  "name": "Pepper 96.6",
+  "url": "https://stream.radiojar.com/pepper",
+  "color": "#a78bfa",
+  "fav": false
+ },
+ {
+  "name": "Ρυθμός 94.9",
+  "url": "https://stream.radiojar.com/aw1w2xfx1vduv",
+  "color": "#fb923c",
+  "fav": false
+ },
+ {
+  "name": "Kiss 92.9",
+  "url": "https://kissfm.live24.gr/kissfmathens",
+  "color": "#2dd4bf",
+  "fav": false
+ },
+ {
+  "name": "Love Radio 97.5",
+  "url": "https://loveradio.live24.gr/loveradio-1000",
+  "color": "#f472b6",
+  "fav": false
+ },
+ {
+  "name": "Best 92.6",
+  "url": "https://best.live24.gr/best1222",
+  "color": "#38bdf8",
+  "fav": false
+ },
+ {
+  "name": "Rock FM 96.9",
+  "url": "https://az10.yesstreaming.net:8060/radio.mp3",
+  "color": "#4ade80",
+  "fav": false
+ },
+ {
+  "name": "Rebel 105.2",
+  "url": "https://netradio.live24.gr/rebel1052",
+  "color": "#f87171",
+  "fav": false
+ },
+ {
+  "name": "Imagine 89.7 (Θεσσαλονίκη)",
+  "url": "https://imagine897.radioca.st/stream",
+  "color": "#facc15",
+  "fav": false
+ },
+ {
+  "name": "Metropolis 95.5 (Θεσσαλονίκη)",
+  "url": "https://metromedia.live24.gr/metropolis955thess",
+  "color": "#a78bfa",
+  "fav": false
+ }
+]
