@@ -12,6 +12,12 @@ Now-playing info · song history · tray & notifications · tiny per-user instal
 ![Platform](https://img.shields.io/badge/platform-Windows-0c2d42?style=flat-square)
 ![.NET Framework](https://img.shields.io/badge/.NET%20Framework-4.x-512bd4?style=flat-square)
 
+<br>
+
+[![Download BetterRadio](https://img.shields.io/badge/⬇%20Download-BetterRadio--Setup.exe-38bdf8?style=for-the-badge)](https://github.com/IliasSysiouras/BetterRadio/raw/main/BetterRadio-Setup.exe)
+
+<sub>Version 2.0.3 · Windows · 207 KB</sub>
+
 </div>
 
 ---
@@ -33,9 +39,14 @@ Now-playing info · song history · tray & notifications · tiny per-user instal
 
 ## Install
 
-1. Run **`BetterRadio-Setup.exe`** — per-user install, no admin rights needed.
+1. **[Download BetterRadio-Setup.exe](https://github.com/IliasSysiouras/BetterRadio/raw/main/BetterRadio-Setup.exe)** and run it. It's a per-user install, so no admin rights are needed.
 2. Launch **Better Radio** from the Start Menu or desktop.
 3. Click **+ Add station** and paste a direct stream URL.
+
+> **"Windows protected your PC"?** The installer isn't code-signed yet, so SmartScreen may warn about it. Click **More info → Run anyway**.
+> To verify the download, the SHA-256 of version 2.0.3 is
+> `ffd2e2163e515e663ecab5cf03b2ca1ef41b17d61d04833a69283377777867af`
+> (check it with `Get-FileHash .\BetterRadio-Setup.exe` in PowerShell).
 
 > **Finding streams:** look for a direct MP3/AAC link on the station's website, or browse [radio-browser.info](https://www.radio-browser.info).
 
