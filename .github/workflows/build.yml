@@ -1,13 +1,19 @@
 name: Build
 
 # Builds BetterRadio.exe + BetterRadio-Setup.exe on every push/PR.
-# Pushing a tag like v2.0.3 also publishes a GitHub Release with the installer.
+# Publishes a GitHub Release either by pushing a tag like v2.0.4, OR from the
+# Actions tab: "Run workflow" and enter the tag (no Git needed locally).
 on:
   push:
     branches: [main]
     tags: ['v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Publish a release with this tag (e.g. v2.0.4). Leave blank to only build."
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -69,7 +75,7 @@ jobs:
 
   release:
     needs: build
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -82,10 +88,10 @@ jobs:
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ (github.event_name == 'workflow_dispatch' && inputs.release_tag) || github.ref_name }}
         run: |
           hash=$(cut -d' ' -f1 dist/BetterRadio-Setup.exe.sha256)
           printf 'Per-user installer, no admin rights needed.\n\nSHA-256 of `BetterRadio-Setup.exe`:\n```\n%s\n```\n' "$hash" > notes.md
-          gh release create "$TAG" \
+          gh release create "$TAG" --target "$GITHUB_SHA" \
             dist/BetterRadio-Setup.exe dist/BetterRadio-Setup.exe.sha256 \
             --repo "$GITHUB_REPOSITORY" --title "BetterRadio $TAG" --notes-file notes.md
