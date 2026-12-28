@@ -108,6 +108,14 @@ BetterRadio is two files:
 
 Everything that comes from stations, imported files or stream servers is treated as untrusted. It is parsed with `JSON.parse` only, escaped before rendering, and URLs are restricted to `http`/`https`. These checks run in C# as well as in JavaScript.
 
+## Code signing
+
+Windows releases are built from this public repository by GitHub Actions. Once the project's [SignPath Foundation](https://signpath.org/) open-source application is approved, release artifacts are Authenticode-signed:
+
+> Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+See the [Code signing policy](CODE_SIGNING_POLICY.md) for maintainer roles and scope.
+
 ## Uninstall
 
 Go to *Windows Settings → Apps → Better Radio*, or run `Uninstall.exe` in `%LOCALAPPDATA%\Programs\BetterRadio\`.
