@@ -186,7 +186,7 @@ namespace BetterRadio
         uint quitMsg = RegisterWindowMessage("BetterRadio.Quit");
         ITaskbarList3 tb; bool tbReady = false;
         bool stPlaying = false, stMuted = false;
-        Icon icPlay, icPause, icMute, icUnmute, icStop, icMax;
+        Icon icPlay, icPause, icMute, icUnmute;
         const uint ID_PLAY = 1, ID_MUTE = 2, ID_STOP = 3, ID_MAX = 4;
         Rectangle savedBounds;
         float scale = 1f;

@@ -43,7 +43,7 @@ echo [WARN] SIGN_THUMBPRINT not set - building UNSIGNED binaries (more likely to
 
 :build
 echo [1/2] Compiling BetterRadio.exe ...
-"%CSC%" /nologo /target:winexe /out:BetterRadio.exe /win32icon:BetterRadio.ico /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:Microsoft.CSharp.dll BetterRadio.cs || exit /b 1
+"%CSC%" /nologo /target:winexe /optimize+ /out:BetterRadio.exe /win32icon:BetterRadio.ico /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:Microsoft.CSharp.dll BetterRadio.cs || exit /b 1
 
 if not defined SIGN_THUMBPRINT goto :installer
 "%SIGNTOOL%" sign /sha1 %SIGN_THUMBPRINT% /fd SHA256 /tr "%SIGN_TS%" /td SHA256 /q BetterRadio.exe || ( echo [ERROR] Signing BetterRadio.exe failed & exit /b 1 )
