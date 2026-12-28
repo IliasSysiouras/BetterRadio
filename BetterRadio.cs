@@ -17,10 +17,12 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("BetterRadio")]
 [assembly: AssemblyDescription("Internet Radio Player")]
+[assembly: AssemblyCompany("Better Radio")]
 [assembly: AssemblyProduct("BetterRadio")]
 [assembly: AssemblyCopyright("© 2026")]
-[assembly: AssemblyVersion("2.0.3.0")]
-[assembly: AssemblyFileVersion("2.0.3.0")]
+[assembly: AssemblyVersion("2.0.4.0")]
+[assembly: AssemblyFileVersion("2.0.4.0")]
+[assembly: AssemblyInformationalVersion("2.0.4")]
 
 namespace BetterRadio
 {
@@ -56,7 +58,8 @@ namespace BetterRadio
 
         /* Notifications: Windows resolves the toast name/icon from the AppUserModelID. With no shortcut carrying
            this AUMID it falls back to the exe and caches that icon (stale after an icon change). Registering the
-           AUMID with an explicit IconUri makes Windows use the current BetterRadio.ico. */
+           AUMID with an explicit IconUri makes Windows use the current BetterRadio.ico.
+           Registry values are only written when they differ, so a normal launch makes no registry writes. */
         static void RegisterAumid()
         {
             try
@@ -73,14 +76,21 @@ namespace BetterRadio
                     else using (var ic = Icon.ExtractAssociatedIcon(Application.ExecutablePath))
                         using (var bmp = ic.ToBitmap()) bmp.Save(png, System.Drawing.Imaging.ImageFormat.Png);
                 }
-                try { Registry.CurrentUser.DeleteSubKeyTree(@"Software\Classes\AppUserModelId\" + OldAUMID, false); } catch { }
+                bool hasOld;
+                using (var o = Registry.CurrentUser.OpenSubKey(@"Software\Classes\AppUserModelId\" + OldAUMID)) hasOld = o != null;
+                if (hasOld) try { Registry.CurrentUser.DeleteSubKeyTree(@"Software\Classes\AppUserModelId\" + OldAUMID, false); } catch { }
                 using (var k = Registry.CurrentUser.CreateSubKey(@"Software\Classes\AppUserModelId\" + AUMID))
                 {
-                    k.SetValue("DisplayName", "BetterRadio");
-                    if (File.Exists(png)) k.SetValue("IconUri", png);
+                    SetIfChanged(k, "DisplayName", "BetterRadio");
+                    if (File.Exists(png)) SetIfChanged(k, "IconUri", png);
                 }
             }
             catch { }
+        }
+
+        static void SetIfChanged(RegistryKey k, string name, string value)
+        {
+            if (!string.Equals(k.GetValue(name) as string, value, StringComparison.Ordinal)) k.SetValue(name, value);
         }
 
         // Largest PNG-compressed frame of an .ico (Vista+ icons store 256px frames as PNG)
@@ -138,13 +148,17 @@ namespace BetterRadio
             finally { if (link != null) try { Marshal.ReleaseComObject(link); } catch { } }
         }
 
+        // IE FeatureControl for the embedded WebBrowser; only written when missing or different
         static void SetFeature(string key, int value)
         {
             try
             {
                 string exe = Path.GetFileName(Application.ExecutablePath);
                 using (var k = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Internet Explorer\Main\FeatureControl\" + key))
-                    k.SetValue(exe, value, RegistryValueKind.DWord);
+                {
+                    object cur = k.GetValue(exe);
+                    if (!(cur is int) || (int)cur != value) k.SetValue(exe, value, RegistryValueKind.DWord);
+                }
             }
             catch { }
         }
@@ -168,6 +182,8 @@ namespace BetterRadio
         [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
         [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
         uint tbCreatedMsg = RegisterWindowMessage("TaskbarButtonCreated");
+        // Broadcast by the installer/uninstaller to make a running instance exit cleanly (even from the tray)
+        uint quitMsg = RegisterWindowMessage("BetterRadio.Quit");
         ITaskbarList3 tb; bool tbReady = false;
         bool stPlaying = false, stMuted = false;
         Icon icPlay, icPause, icMute, icUnmute, icStop, icMax;
@@ -352,6 +368,13 @@ namespace BetterRadio
         {
             const int WM_NCCALCSIZE = 0x83, WM_NCHITTEST = 0x84, HTCLIENT = 1, WM_COMMAND = 0x111;
             if (m.Msg == tbCreatedMsg) { InitThumbBar(); }
+            if (quitMsg != 0 && m.Msg == quitMsg)
+            {
+                // Installer/uninstaller asked us to exit: bypass close-to-tray
+                forceClose = true;
+                BeginInvoke((Action)Close);
+                return;
+            }
             if (m.Msg == WM_COMMAND && ((m.WParam.ToInt64() >> 16) & 0xFFFF) == 0x1800) // THBN_CLICKED
             {
                 uint id = (uint)(m.WParam.ToInt64() & 0xFFFF);
