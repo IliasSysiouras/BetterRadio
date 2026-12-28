@@ -68,7 +68,23 @@ BUILD
 Run build.cmd from the source folder (needs .NET Framework 4.x csc.exe and
 NSIS 3.x). Produces BetterRadio.exe and ..\BetterRadio-Setup.exe.
 
+Code signing (recommended - unsigned, rarely-seen binaries are what antivirus
+machine-learning engines such as Trend Micro Apex One PML tend to flag):
+  1. Import a code-signing certificate into Cert:\CurrentUser\My
+     (or use a token/HSM whose cert shows up there).
+  2. set SIGN_THUMBPRINT=<the certificate's SHA1 thumbprint>
+     optional: set SIGN_TS=<RFC 3161 timestamp URL>  (default DigiCert)
+     optional: set SIGNTOOL=<path to signtool.exe>   (default: PATH, then Windows SDK)
+  3. Run build.cmd. BetterRadio.exe, Uninstall.exe and BetterRadio-Setup.exe
+     are signed and verified. Needs NSIS 3.08+ and the Windows SDK signtool.
+  Without SIGN_THUMBPRINT the build is unsigned and prints a warning.
+  An internal-CA or self-signed certificate only helps on machines that
+  trust that CA (deploy it via GPO/Intune); signtool verify /pa will fail
+  on the build PC if it doesn't trust the chain.
+
 UNINSTALL
 ---------
 Via Windows Settings > Apps > BetterRadio, or run Uninstall.exe
 from the install directory at %LOCALAPPDATA%\Programs\BetterRadio\
+The installer/uninstaller asks a running BetterRadio to exit (also from the
+tray). If it is still running after 5 seconds you are asked to exit it.

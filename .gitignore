@@ -1,5 +1,4 @@
 *.exe
-!BetterRadio-Setup.exe
 notify-icon.png
 stations.json
 settings.txt
